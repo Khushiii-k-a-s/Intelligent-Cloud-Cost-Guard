@@ -12,9 +12,10 @@ st.title("Intelligent Cloud Cost Guard Dashboard")
 
 st.caption("Real-time cloud cost insights with forecasting and EC2 optimization recommendations.")
 
+history_start = date.today() - timedelta(days=6)
 sample_history = [
-    {"date": (date.today() - timedelta(days=6 - i)).isoformat(), "cost": 100 + i * 8}
-    for i in range(7)
+    {"date": (history_start + timedelta(days=offset)).isoformat(), "cost": 100 + offset * 8}
+    for offset in range(7)
 ]
 sample_instances = [
     {
